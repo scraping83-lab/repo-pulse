@@ -36,10 +36,10 @@ report = {
 RATE_PER_MINUTE = 0.008
 per_workflow ={}
 for run in runs:
-        if run["status"] == "completed" and run.get("run_started_at"]
-            entry = per_workflow.setdefault(run["name"], {"runs":0,, "minutes": 0.0 })
-            entry["runs"] +=1
-            entry["minutes"] += max(1, minutes_between(run["run_started_at"], run["updated_at"]))
+    if run["status"] == "completed" and run.get("run_started_at"):
+        entry = per_workflow.setdefault(run["name"], {"runs":0, "minutes": 0.0 })
+        entry["runs"] +=1
+        entry["minutes"] += max(1, minutes_between(run["run_started_at"], run["updated_at"]))
 report["cost_usd"] = round(minutes * RATE_PER_MINUTE,2)
 report["workflows"] = [
     {"workflow": name, "runs": entry["runs"], "minutes": round(entry["minutes"], 1), "cost": round(entry["minutes"] * RATE_PER_MINUTE, 2)}
@@ -47,4 +47,4 @@ report["workflows"] = [
 ]
 with open("docs/data/report.json", "w") as handle:
     json.dump(report, handle, indent=2)
-print(f"{report['runs']} runs, {report['minutes']} minutes", ${report['cost_uds']}")
+print(f"{report['runs']} runs, {report['minutes']} minutes", ${report['cost_usd']}")
