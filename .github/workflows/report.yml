@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pages: write
-      id-token: ***
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
