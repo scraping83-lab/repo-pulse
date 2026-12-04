@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04 19:14 UTC",
-  "runs": 16,
-  "minutes": 15,
-  "cost_usd": 0.12,
+  "generated_at": "2026-12-04 19:57 UTC",
+  "runs": 23,
+  "minutes": 22,
+  "cost_usd": 0.18,
   "workflows": [
     {
       "workflow": ".github/workflows/report.yml",
@@ -12,9 +12,9 @@
     },
     {
       "workflow": "Report",
-      "runs": 10,
-      "minutes": 10.0,
-      "cost": 0.08
+      "runs": 17,
+      "minutes": 17.0,
+      "cost": 0.14
     },
     {
       "workflow": "pages build and deployment",
@@ -22,5 +22,9 @@
       "minutes": 4.0,
       "cost": 0.03
     }
-  ]
+  ],
+  "open_issues": 0,
+  "median_issue_age_days": 0,
+  "merged_prs": 2,
+  "median_merge_hours": 0.4
 }
