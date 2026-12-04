@@ -54,7 +54,19 @@ report["open_issues"] = len(issues)
 report["median_issue_age_days"] = sorted(ages)[len(ages) // 2] if ages else 0 
 report["merged_prs"] = len(merged)
 report["median_merge_hours"] = round(sorted(merge_hours)[len(merge_hours) //2], 1) if merge_hours else 0
-               
+
+history_path = "docs/data/history.json"
+history = json.load(open(history_path)) if os.path.exists(history_path) else []
+history = history[-29:] + [ {"at": report[{"at": report["generated_at"], "minutes": report["minutes"], "cost": report["cost_usd"]}]
+json.dump(history, open(history_path, "w"), indent=2)
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.plot([h["at"] for h in history], [h["minutes"] for h in history], marker="o")
+ax.set_ylabel("minutes")
+fig.autofmt_xdate()
+fig.savefig("docs/char.png", dpi=120)
 with open("docs/data/report.json", "w") as handle:
     json.dump(report, handle, indent=2)
 print(f"{report['runs']} runs, {report['minutes']} minutes, ${report['cost_usd']}")
