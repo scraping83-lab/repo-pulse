@@ -34,7 +34,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
             commit_message: "Update the report [skip ci]"
-            file_pattern: docs/data/* docs/chart.png
+            file_pattern: docs/data/* 
   deploy:
     needs: report
     if: github.event_name != 'pull_request'
