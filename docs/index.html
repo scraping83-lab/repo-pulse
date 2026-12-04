@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Repository pulse</title>
+  <style>
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 40px; background: #0d1117; color: #e6edf3; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 16px; margin-top: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 160px); gap: 16px; margin: 24px 0; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; }
+    .card .value { font-size: 28px; font-weight: 600; }
+    .card .label { color: #8b949e; font-size: 13px; }
+    table { border-collapse: collapse; margin-top: 8px; }
+    td, th { padding: 6px 14px 6px 0; text-align: left; border-bottom: 1px solid #30363d; }
+    img { max-width: 720px; margin-top: 8px; }
+    footer { color: #8b949e; font-size: 12px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>Repository pulse</h1>
+  <p>Generated <span id="generated">n/a</span></p>
+  <div class="grid">
+    <div class="card"><div class="value" id="runs">n/a</div><div class="label">workflow runs</div></div>
+    <div class="card"><div class="value" id="minutes">n/a</div><div class="label">compute minutes</div></div>
+  </div>
+  <footer>Source: the GitHub REST API, refreshed by the Report workflow.</footer>
+  <script>
+    fetch("data/report.json", { cache: "no-cache" })
+      .then(response => response.json())
+      .then(report => {
+        document.getElementById("generated").textContent = report.generated_at;
+        document.getElementById("runs").textContent = report.runs;
+        document.getElementById("minutes").textContent = report.minutes;
+      })
+      .catch(() => { document.getElementById("generated").textContent = "no report yet"; });
+  </script>
+</body>
+</html>
