@@ -30,7 +30,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
       - run: cat docs/data/report.json
       - name: Commit the report
-        if: github.event_name != 'push'
+        if: github.event_name != 'pull_request'
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
             commit_message: "Update the report [skip ci]"
