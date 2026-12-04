@@ -47,4 +47,4 @@ report["workflows"] = [
 ]
 with open("docs/data/report.json", "w") as handle:
     json.dump(report, handle, indent=2)
-print(f"{report['runs']} runs, {report['minutes']} minutes", ${report['cost_usd']}")
+print(f"{report['runs']} runs, {report['minutes']} minutes, ${report['cost_usd']}")
