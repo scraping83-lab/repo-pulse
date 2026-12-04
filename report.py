@@ -45,6 +45,16 @@ report["workflows"] = [
     {"workflow": name, "runs": entry["runs"], "minutes": round(entry["minutes"], 1), "cost": round(entry["minutes"] * RATE_PER_MINUTE, 2)}
     for name, entry in sorted(per_workflow.items())
 ]
+now = datetime.now(timezone.utc).replace(tzinfo=None)
+issues = [i for i in get("/issues", state= "open", per_page=100) if "pull_request" not in i]
+ages = [( now - datetime.strptime(i["created_at"], FMT)).days for i in issues]
+merged = [p for p in get("/pulls", state="closed", per_page = 100) if p.get("merged_at")]
+merge_hours = [ (datetime.strptime(p["merged_at"], FMT) - datetime.strptime(p["created_at"], FMT)).total_seconds() /3600 for p in merged ]
+report["open_issues"] = len(issues)
+report["median_issue_age_days"] = sorted(ages)[len(ages) // 2] if ages else 0 
+report["merged_prs"] = len(merged)
+report["median_merge_hours"] = round(sorted(merge_hours)[len(merge_hours) //2], 1) if merge_hours else 0
+               
 with open("docs/data/report.json", "w") as handle:
     json.dump(report, handle, indent=2)
 print(f"{report['runs']} runs, {report['minutes']} minutes, ${report['cost_usd']}")
